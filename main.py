@@ -1,7 +1,9 @@
-from glob import*;n,=glob('/input/*');a=open(n).read().split()[1:];w=open('/output/'+n[7:-2]+'out','w').write
-while a:
- R,C=map(int,a[:2]);a=a[2:];g='#'.join(a[:R]);a=a[R:];m=d=0
- for c in g[::-1]:m+=m+(c>'#')
- e=g.find('E');f=1<<g.find('S')
- while f and m>>e&1:f=(f<<1|f>>1|f<<C+1|f>>C+1)&m;m^=f;d+=1
- w(f'{f and d or-1}\n')
+import glob
+f,=glob.glob('/input/*')
+T,*t=open(f).read().split()
+w=open('/output/'+f[7:-2]+'out','w')
+while t:
+ R,C,*t=t;R=int(R);C=int(C)+1;g='#'.join(t[:R]);t=t[R:];m=a=b=d=0
+ for c in g[::-1]:m+=m+(c>'#');a+=a+(c>'R');b+=b+(c=='E')
+ while a&b==0<a:m-=a;a=(a<<1|a>>1|a<<C|a>>C)&m;d+=1
+ print(a and d or-1,file=w)
